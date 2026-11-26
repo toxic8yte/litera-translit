@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161e1b">
+  <meta name="description" content="Преобразуйте казахский и русский текст в латиницу или готовый slug для URL.">
+  <title>Литера — SEO-транслитератор</title>
+  <link rel="icon" href="data:,">
+  <script>
+    try {
+      if (localStorage.getItem("litera-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+        document.querySelector('meta[name="theme-color"]').content = "#f6f7f4";
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./translit.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">Л</span>Литера</div>
+      <button type="button" class="theme" id="theme">
+        <span class="moon" aria-hidden="true"></span><span id="theme-label">Светлая тема</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>SEO-транслитератор</h1>
+    <p class="intro">Превратите заголовок на казахском или русском в латиницу для URL.</p>
+    <div class="workspace">
+      <section class="editor card" aria-label="Транслитератор">
+        <div class="input-block">
+          <div class="field-head">
+            <label for="source">Исходный текст</label>
+            <button type="button" class="quiet" id="clear">Очистить</button>
+          </div>
+          <textarea id="source" rows="3" spellcheck="false" placeholder="Введите текст на казахском или русском…">Қазақстанда инвестициялауды қалай бастау керек</textarea>
+          <div class="count" id="count"></div>
+        </div>
+        <div class="output-block">
+          <div class="field-head output-head">
+            <label for="result">Результат</label>
+            <fieldset class="switch">
+              <legend class="sr-only">Формат результата</legend>
+              <label><input type="radio" name="mode" value="url" checked><span>Для URL</span></label>
+              <label><input type="radio" name="mode" value="text"><span>Текст</span></label>
+            </fieldset>
+          </div>
+          <textarea id="result" rows="2" readonly spellcheck="false" placeholder="Здесь появится результат"></textarea>
+          <div class="actions">
+            <button type="button" class="copy" id="copy" disabled><span class="copy-icon" aria-hidden="true"></span><span id="copy-label">Скопировать</span></button>
+            <span class="feedback" id="feedback" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <aside class="reference card" aria-labelledby="alphabet-title">
+        <div class="specimen" aria-hidden="true">
+          <span class="glyph glyph-from" id="glyph-from">Қ</span><span class="glyph glyph-to" id="glyph-to">q</span>
+        </div>
+        <div class="reference-body">
+          <h2 id="alphabet-title">Казахские буквы</h2>
+          <p>Соответствия в латинице</p>
+          <div id="alphabet" class="alphabet" role="group" aria-label="Выбрать букву для просмотра"></div>
+        </div>
+      </aside>
+    </div>
+    <footer><span class="privacy-icon" aria-hidden="true"></span>Текст обрабатывается только в вашем браузере.</footer>
+  </main>
+</body>
+</html>
